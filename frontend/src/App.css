@@ -1,0 +1,504 @@
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --background: #f5f7fb;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ==============================
+   LOGIN / REGISTER
+============================== */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff, #f8fafc);
+}
+
+.auth-card {
+    background: var(--white);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(79, 70, 229, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.auth-card h1,
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.auth-card p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   INPUTS
+============================== */
+
+input,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    margin: 8px 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #f8fafc;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+    padding: 12px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.2);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+.dashboard {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: var(--white);
+    padding: 20px 25px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    flex-wrap: wrap;
+}
+
+.header h1,
+.header h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.header button {
+    background: var(--danger);
+}
+
+.header button:hover {
+    background: #b91c1c;
+}
+
+/* ==============================
+   STAT CARDS
+============================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.1);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    margin-top: 10px;
+    color: var(--primary);
+}
+
+/* ==============================
+   DEVICE FORM
+============================== */
+
+.device-form,
+.device-list {
+    background: var(--white);
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.device-form h2,
+.device-list h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.device-form form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.device-form form button {
+    grid-column: span 2;
+}
+
+/* ==============================
+   TABLE
+============================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+/* ==============================
+   ERROR MESSAGE
+============================== */
+
+.error {
+    color: var(--danger);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        padding: 18px;
+    }
+
+    .header {
+        padding: 18px;
+    }
+
+    .header h1,
+    .header h2 {
+        font-size: 20px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .device-form,
+    .device-list {
+        padding: 20px;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+        border-radius: 14px;
+    }
+
+    .dashboard {
+        padding: 12px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 18px;
+    }
+
+    .header button {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-card h2 {
+        font-size: 27px;
+    }
+
+    .device-form,
+    .device-list {
+        padding: 16px;
+        margin-top: 18px;
+    }
+
+    .device-form form {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .device-form form button {
+        grid-column: span 1;
+    }
+
+    input,
+    select,
+    button {
+        font-size: 16px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+}
+
+/* ==============================
+   TEXT COLORS & VISIBILITY
+============================== */
+
+/* Main headings */
+h1, h2, h3, h4 {
+    color: #172554;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+/* Paragraphs */
+p {
+    color: #475569;
+}
+
+/* Dashboard headings */
+.dashboard h1 {
+    color: #1e1b4b;
+}
+
+.dashboard h2 {
+    color: #312e81;
+}
+
+.dashboard h3 {
+    color: #334155;
+}
+
+/* Header */
+.header h1,
+.header h2 {
+    color: #1e293b;
+}
+
+/* Stat cards */
+.stat-card h3 {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    color: #4f46e5;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+/* Form headings */
+.device-form h2,
+.device-list h2 {
+    color: #312e81;
+}
+
+/* Input labels */
+label {
+    display: block;
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* Input text */
+input,
+select {
+    color: #1e293b;
+}
+
+input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+/* Table */
+th {
+    color: #3730a3;
+    font-weight: 700;
+}
+
+td {
+    color: #334155;
+}
+
+/* Buttons */
+button {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Authentication */
+.auth-card h1,
+.auth-card h2 {
+    color: #1e1b4b;
+}
+
+.auth-card p {
+    color: #64748b;
+}
+
+/* Error messages */
+.error {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* Success messages */
+.success {
+    color: #15803d;
+    font-weight: 600;
+}
+
+/* Links */
+a {
+    color: #4f46e5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #312e81;
+    text-decoration: underline;
+}
+
