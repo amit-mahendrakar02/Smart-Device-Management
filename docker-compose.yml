@@ -1,0 +1,71 @@
+services:
+  frontend:
+    build: 
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5000/api
+      
+    container_name: smart-device-frontend
+
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+    networks:
+      - smart-network
+  
+  backend:
+    build:
+      context: ./backend
+      
+    container_name: smart-device-backend
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongodb:27017/samsung_devices
+      JWT_SECRET: ${JWT_SECRET}
+      CLIENT_URL: http://localhost:3000
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5000/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    networks:
+      - smart-network
+
+
+  mongodb:
+    image: mongo:8
+    container_name: smart-device-mongodb
+    volumes:
+      - mongodb_data:/data/db
+    
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+    networks:
+      - smart-network
+
+volumes:
+  mongodb_data:
+    
+
+networks:
+  smart-network:  
+    driver: bridge
