@@ -66,7 +66,7 @@ pipeline{
             steps{
                 echo "========SonarQube Analysis========"
                 withSonarQubeEnv('SonarQube'){
-                    sh "sonar-scanner"
+                    sh "SonarScanner -Dsonar.projectKey=smart-device -Dsonar.sources=backend,frontend/src"
                 }
             }
         }
