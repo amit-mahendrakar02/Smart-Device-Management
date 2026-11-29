@@ -1,12 +1,12 @@
 pipeline{
    agent any
-   
+
     tools{
         nodejs 'NodeJS-22'
     }
 
     environment{
-        DOCKER_USERNAME = credentials('docker-username')
+        DOCKER_USERNAME = "amitmahendrakar"
         FRONTEND_IMAGE = "smart-device-frontend"
         BACKEND_IMAGE = "smart-device-backend"
         VITE_API_URL = "/api"
